@@ -1100,8 +1100,8 @@ html.transition *:after {
   font-style: italic;
 }
 
-/* Drop cap for first paragraph in articles */
-article > p:first-of-type::first-letter {
+/* Drop cap for first paragraph in blog/post articles (not homepage) */
+.post-content > p:first-of-type::first-letter {
   font-family: var(--font-heading);
   font-size: 3.4em;
   float: left;
