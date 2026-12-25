@@ -15,16 +15,21 @@
   border: 1px solid var(--global-divider-color);
 }
 
-.profile-photo {
+.profile-hero .profile-photo {
   border-radius: 50% !important;
   border: 3px solid var(--global-gold);
   box-shadow: 0 4px 20px rgba(58, 46, 37, 0.12);
   filter: sepia(5%) contrast(1.01);
-  max-width: 180px;
-  width: 100%;
-  height: auto;
+  max-width: 160px;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
   display: block;
   margin: 0 auto;
+}
+
+.profile-hero .row {
+  overflow: hidden;
 }
 
 .hero-name {
