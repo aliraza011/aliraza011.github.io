@@ -96,6 +96,36 @@
     .bib-list .bib-venue { font-style: italic; }
     .cite { font-weight: 600; color: var(--global-text-color-light); font-size: 0.85em; vertical-align: super; text-decoration: none; }
     .cite:hover { color: var(--global-gold); }
+    .cite-box {
+      background: var(--global-card-bg-color);
+      border: 1px solid var(--global-divider-color);
+      border-radius: 6px; padding: 1.5rem;
+      margin: 1.5rem 0;
+      box-shadow: var(--global-shadow-soft);
+    }
+    .cite-box h3 {
+      font-family: var(--font-heading); font-size: 1.1rem;
+      font-weight: 700; margin: 0 0 0.75rem;
+    }
+    .cite-box pre {
+      background: var(--global-bg-color);
+      border: 1px solid var(--global-divider-color);
+      border-radius: 4px; padding: 1rem;
+      font-size: 0.82rem; line-height: 1.5;
+      overflow-x: auto; margin: 0;
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      white-space: pre; color: var(--global-text-color);
+    }
+    .copy-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      margin-top: 0.75rem; padding: 0.4rem 0.9rem;
+      font-size: 0.8rem; font-weight: 500;
+      background: var(--global-gold); color: #fff;
+      border: none; border-radius: 4px; cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .copy-btn:hover { opacity: 0.85; }
+    .copy-btn.copied { background: #0a8c23; }
     .chart-container { margin: 1.5rem 0; overflow-x: auto; }
     .chart-container svg { display: block; max-width: 100%; height: auto; }
     .chart-title { font-family: var(--font-heading); font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; }
@@ -290,6 +320,23 @@
         </ol>
       </div>
 
+      <hr class="blog-divider">
+
+      <div class="cite-box">
+        <h3>Cite This Work</h3>
+        <pre id="bibtex">@article{raza2026llmcitationbias,
+  title   = {Do LLMs Suppress Citations to New Research? An Empirical
+             Study of Citation Patterns Across Four Scientific Fields},
+  author  = {Raza, Ali},
+  year    = {2026},
+  month   = {November},
+  url     = {https://aliraza011.github.io/assets/blogs/llm_citation_bias.html},
+  note    = {Blog post. Data: OpenAlex API, 6{,}400 papers,
+             37{,}935 reference-age records, 2018--2025}
+}</pre>
+        <button class="copy-btn" onclick="copyBib(this)"><i class="fas fa-copy"></i> Copy BibTeX</button>
+      </div>
+
       <p style="margin-top: 2rem;"><a href="/teaching/">&larr; Back to Blog</a></p>
 
     </article>
@@ -429,6 +476,19 @@
     ]
   });
 })();
+</script>
+<script type="text/javascript">
+function copyBib(btn) {
+  var text = document.getElementById('bibtex').textContent;
+  navigator.clipboard.writeText(text).then(function() {
+    btn.classList.add('copied');
+    btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+    setTimeout(function() {
+      btn.classList.remove('copied');
+      btn.innerHTML = '<i class="fas fa-copy"></i> Copy BibTeX';
+    }, 2000);
+  });
+}
 </script>
 <script type="text/javascript">function progressBarSetup(){"max"in document.createElement("progress")?(initializeProgressElement(),$(document).on("scroll",function(){progressBar.attr({value:getCurrentScrollPosition()})}),$(window).on("resize",initializeProgressElement)):(resizeProgressBar(),$(document).on("scroll",resizeProgressBar),$(window).on("resize",resizeProgressBar))}function getCurrentScrollPosition(){return $(window).scrollTop()}function initializeProgressElement(){let e=$("#navbar").outerHeight(!0);$("body").css({"padding-top":e}),$("progress-container").css({"padding-top":e}),progressBar.css({top:e}),progressBar.attr({max:getDistanceToScroll(),value:getCurrentScrollPosition()})}function getDistanceToScroll(){return $(document).height()-$(window).height()}function resizeProgressBar(){progressBar.css({width:getWidthPercentage()+"%"})}function getWidthPercentage(){return getCurrentScrollPosition()/getDistanceToScroll()*100}const progressBar=$("#progress");window.onload=function(){setTimeout(progressBarSetup,50)};</script>
 </body>
