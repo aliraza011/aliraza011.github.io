@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Do LLMs Suppress Citations to New Research? | Dr. Ali Raza</title>
+  <meta name="author" content="Ali Raza">
+  <meta name="description" content="An empirical study of citation patterns before and after the emergence of large language models, across four scientific fields.">
+  <meta name="keywords" content="LLM, citation bias, large language models, academic publishing, citation patterns, AI bias">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha256-DF7Zhf293AJxJNTmh5zhoYYIMs2oXitRfBjY+9L//AY=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" integrity="sha256-HtsXJanqjKTc8vVQjO4YMhiqFoXkfBsjBWcX91T1jr8=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.1/css/academicons.min.css" integrity="sha256-i1+4qU2G2860dGGIOJscdC30s9beBXjFfzjWLjBRsBg=" crossorigin="anonymous">
+  <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Cormorant+Garant:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jwarby/jekyll-pygments-themes@master/github.css" media="" id="highlight_theme_light">
+  <link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link rel="stylesheet" href="/assets/css/main.css?d41d8cd98f00b204e9800998ecf8427e">
+  <link rel="stylesheet" href="/assets/css/custom.css?d41d8cd98f00b204e9800998ecf8427e">
+  <link rel="canonical" href="https://aliraza011.github.io/assets/blogs/llm_citation_bias.html">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jwarby/jekyll-pygments-themes@master/native.css" media="none" id="highlight_theme_dark">
+  <script src="/assets/js/theme.js?96d6b3e1c3604aca8b6134c7afdd5db6"></script>
+  <script src="/assets/js/dark_mode.js?9b17307bb950ffa2e34be0227f53558f"></script>
+  <style>
+    .blog-article { max-width: 760px; margin: 0 auto; }
+    .blog-article h2 { margin-top: 2.5rem; }
+    .stat-row { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0; }
+    .stat-tile {
+      flex: 1; min-width: 140px;
+      background: var(--global-card-bg-color);
+      border: 1px solid var(--global-divider-color);
+      border-radius: 6px; padding: 1rem 1.25rem;
+      box-shadow: var(--global-shadow-soft);
+    }
+    .stat-tile .label {
+      font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--global-text-color-light); margin-bottom: 0.25rem;
+    }
+    .stat-tile .value {
+      font-family: var(--font-heading); font-size: 1.5rem;
+      font-weight: 700; color: var(--global-text-color); line-height: 1.2;
+    }
+    .stat-tile .delta { font-size: 0.8rem; font-weight: 500; margin-top: 0.15rem; }
+    .delta-down { color: #c00; }
+    .delta-up { color: #0a8c23; }
+    html[data-theme=dark] .delta-down { color: #eb6263; }
+    html[data-theme=dark] .delta-up { color: #4ade80; }
+    .finding-card {
+      background: var(--global-card-bg-color);
+      border: 1px solid var(--global-divider-color);
+      border-radius: 6px; padding: 1.25rem 1.5rem; margin: 1.25rem 0;
+      box-shadow: var(--global-shadow-soft);
+    }
+    .finding-card p:last-child { margin-bottom: 0; }
+    .caveat-box {
+      border-left: 3px solid var(--global-gold);
+      padding: 0.75rem 1.25rem; margin: 1.5rem 0;
+      background: rgba(176, 141, 87, 0.06);
+      border-radius: 0 6px 6px 0;
+    }
+    .caveat-box p { margin: 0 0 0.5rem; font-size: 0.95rem; }
+    .caveat-box p:last-child { margin-bottom: 0; }
+    .blog-divider { border: none; border-top: 1px solid var(--global-divider-color); margin: 2.5rem 0; }
+    .table-wrap { overflow-x: auto; margin: 1rem 0; }
+    .blog-article table { width: 100%; border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+    .blog-article th {
+      text-align: left; font-weight: 600; color: var(--global-text-color-light);
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 0.5rem 0.75rem; border-bottom: 2px solid var(--global-gold); white-space: nowrap;
+    }
+    .blog-article td {
+      padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--global-divider-color); white-space: nowrap;
+    }
+    .blog-article tr:last-child td { border-bottom: none; }
+    .chart-container { margin: 1.5rem 0; overflow-x: auto; }
+    .chart-container svg { display: block; max-width: 100%; height: auto; }
+    .chart-title { font-family: var(--font-heading); font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .chart-subtitle { font-size: 0.8rem; color: var(--global-text-color-light); margin-bottom: 0.75rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.75rem; font-size: 0.75rem; color: var(--global-text-color-light); }
+    .legend-item { display: flex; align-items: center; gap: 0.35rem; }
+    .legend-swatch { width: 12px; height: 3px; border-radius: 1.5px; flex-shrink: 0; }
+    :root { --cs-color: #257de0; --med-color: #f47230; --phys-color: #00b894; --bio-color: #6a4ce2; }
+    html[data-theme=dark] { --cs-color: #338ced; --med-color: #e76624; --phys-color: #00a888; --bio-color: #9887ef; }
+    .field-cs { color: var(--cs-color); }
+    .field-med { color: var(--med-color); }
+    .field-phys { color: var(--phys-color); }
+    .field-bio { color: var(--bio-color); }
+    @media (max-width: 500px) { .stat-tile { min-width: 100%; } }
+  </style>
+</head>
+<body class="fixed-top-nav">
+<header>
+  <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top">
+    <div class="container">
+      <a class="navbar-brand title font-weight-lighter" href="/"><span class="font-weight-bold">Ali </span>Raza</a>
+      <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+      <div class="collapse navbar-collapse text-right" id="navbarNav">
+        <ul class="navbar-nav ml-auto flex-nowrap">
+          <li class="nav-item"><a class="nav-link" href="/">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="/publications/">Publications</a></li>
+          <li class="nav-item"><a class="nav-link" href="/teaching/">Blog</a></li>
+          <li class="toggle-container">
+            <button id="light-toggle" title="Change theme">
+              <i class="fas fa-moon"></i>
+              <i class="fas fa-sun"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <progress id="progress" value="0"><div class="progress-container"><span class="progress-bar"></span></div></progress>
+</header>
+
+<div class="container mt-5">
+  <div class="post">
+    <header class="post-header">
+      <h1 class="post-title">Do LLMs Suppress Citations to New Research?</h1>
+      <p class="post-description">An empirical study of citation patterns before and after the emergence of large language models, across four scientific fields.</p>
+      <p style="font-size: 0.85rem; color: var(--global-text-color-light);">Data: OpenAlex API &middot; 6,400 papers &middot; 37,935 reference-age records &middot; 4 fields &middot; 2018&ndash;2025 &middot; Nov 2026</p>
+    </header>
+
+    <article class="blog-article">
+
+      <h2>The Hypothesis</h2>
+      <p>Since LLMs were trained on existing literature and favor well-established, highly-cited work, researchers using LLM-assisted tools may cite older papers disproportionately. If true, newer papers would receive fewer citations relative to pre-LLM baselines, creating a "rich get richer" feedback loop that disadvantages recent work.</p>
+      <p>We define the <strong>pre-LLM era</strong> as 2018&ndash;2022 and the <strong>post-LLM era</strong> as 2023&ndash;2025, with ChatGPT's November 2022 launch as the boundary.</p>
+
+      <hr class="blog-divider">
+
+      <h2>Finding 1: Papers Are Citing Older Work</h2>
+      <p>The strongest signal in the data. Across three of four fields, the median age of cited references has increased post-LLM, and the share of citations going to recent work (published within 2 years) has dropped sharply.</p>
+
+      <div class="stat-row">
+        <div class="stat-tile">
+          <div class="label">Medicine</div>
+          <div class="value">8.4 &rarr; 11.5yr</div>
+          <div class="delta delta-down">mean ref age +37%</div>
+        </div>
+        <div class="stat-tile">
+          <div class="label">Physics</div>
+          <div class="value">12.8 &rarr; 17.1yr</div>
+          <div class="delta delta-down">mean ref age +34%</div>
+        </div>
+        <div class="stat-tile">
+          <div class="label">Comp. Sci.</div>
+          <div class="value">10.7 &rarr; 11.5yr</div>
+          <div class="delta delta-down">mean ref age +7%</div>
+        </div>
+        <div class="stat-tile">
+          <div class="label">Biology</div>
+          <div class="value">13.9 &rarr; 11.8yr</div>
+          <div class="delta delta-up">mean ref age -15%</div>
+        </div>
+      </div>
+
+      <div class="chart-container" id="ref-age-chart"></div>
+
+      <div class="finding-card">
+        <p><strong>Medicine and physics show the clearest shift.</strong> In medicine, the share of citations to recent work (&le;2 years old) halved from 22.7% to 11.6%. In physics, it dropped from 22.2% to 6.8%. Computer science shows a smaller but consistent increase. Biology is the exception, with references actually getting younger.</p>
+      </div>
+
+      <hr class="blog-divider">
+
+      <h2>Finding 2: Citation Inequality Is Growing in CS</h2>
+      <p>The Gini coefficient of citation distribution measures how concentrated citations are among a few papers vs. spread evenly. A higher Gini means more inequality.</p>
+
+      <div class="chart-container" id="gini-chart"></div>
+
+      <div class="finding-card">
+        <p><strong>Computer science shows increasing concentration.</strong> The CS Gini rose from 0.31 in 2022 to 0.47 in 2025. The top 1% of CS papers captured 19.1% of all citations in 2025, up from 5.0% in 2022. This is consistent with a "winner-take-all" dynamic. Physics shows the opposite trend, with citations becoming more evenly distributed.</p>
+      </div>
+
+      <hr class="blog-divider">
+
+      <h2>Finding 3: Percentage of Citations to Recent Work</h2>
+      <p>This measures the share of all references in papers from a given year that point to work published within the last 2 years. A declining trend means researchers are reaching further back.</p>
+
+      <div class="chart-container" id="recent-cite-chart"></div>
+
+      <div class="finding-card">
+        <p><strong>Three of four fields show declining citations to recent work post-2022.</strong> The drop is most dramatic in physics (from a 2020 spike of 39.6% down to 6.8% in 2025) and medicine (steady decline from 22.7% pre-LLM to 8.9% in 2025). CS was always low but dropped further, from 8.4% to 4.1%.</p>
+      </div>
+
+      <hr class="blog-divider">
+
+      <h2>Finding 4: Top-Paper Concentration Over Time</h2>
+      <p>What share of all citations in each cohort goes to the top 10% of papers?</p>
+
+      <div class="chart-container" id="top10-chart"></div>
+
+      <hr class="blog-divider">
+
+      <h2>Summary Table</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Field</th><th>Era</th><th>Mean Ref Age</th><th>% Citing Recent</th><th>Gini</th><th>Top 1% Share</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="field-cs">Computer Science</td><td>Pre-LLM</td><td>10.7</td><td>8.4%</td><td>0.375</td><td>7.1%</td></tr>
+            <tr><td class="field-cs">Computer Science</td><td>Post-LLM</td><td>11.5</td><td>5.7%</td><td>0.407</td><td>12.6%</td></tr>
+            <tr><td class="field-med">Medicine</td><td>Pre-LLM</td><td>8.4</td><td>22.7%</td><td>0.400</td><td>12.6%</td></tr>
+            <tr><td class="field-med">Medicine</td><td>Post-LLM</td><td>11.5</td><td>11.6%</td><td>0.440</td><td>14.8%</td></tr>
+            <tr><td class="field-phys">Physics</td><td>Pre-LLM</td><td>12.8</td><td>22.2%</td><td>0.456</td><td>15.0%</td></tr>
+            <tr><td class="field-phys">Physics</td><td>Post-LLM</td><td>17.1</td><td>6.8%</td><td>0.361</td><td>9.3%</td></tr>
+            <tr><td class="field-bio">Biology</td><td>Pre-LLM</td><td>13.9</td><td>6.6%</td><td>0.248</td><td>5.3%</td></tr>
+            <tr><td class="field-bio">Biology</td><td>Post-LLM</td><td>11.8</td><td>13.0%</td><td>0.266</td><td>5.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <hr class="blog-divider">
+
+      <h2>Limitations and Caveats</h2>
+      <div class="caveat-box">
+        <p><strong>Sampling bias.</strong> Our sample takes the top 200 most-cited papers per field per year. This captures the "head" of the distribution well but underrepresents the long tail of less-cited work, where the effect might be even stronger (or absent).</p>
+        <p><strong>COVID distortion.</strong> The 2020&ndash;2021 period saw extraordinary citation patterns, especially in medicine and physics, due to pandemic-related research surges. This inflates pre-LLM averages for those fields.</p>
+        <p><strong>Time-to-accumulate.</strong> Post-LLM papers (2023&ndash;2025) have had less time to accumulate total citations. We control for this by comparing first-year citation rates, but the effect is real.</p>
+        <p><strong>Correlation, not causation.</strong> The post-2022 shifts coincide with LLM adoption but could reflect other trends: growing publication volume, field maturation, changes in review practices, or shifting research priorities. A causal claim would require a natural experiment or instrumental variable approach.</p>
+        <p><strong>Pre-existing trends.</strong> Some aging of references may be a continuation of pre-LLM trends, not a new phenomenon. The reference age in physics and medicine was already drifting upward before 2023.</p>
+      </div>
+
+      <hr class="blog-divider">
+
+      <h2>Conclusion</h2>
+      <p>The data provides <strong>partial support</strong> for the hypothesis. Three consistent patterns emerge:</p>
+      <p>First, <strong>references are getting older</strong> in medicine, physics, and computer science post-LLM. Papers published after 2022 cite fewer recent works and reach further back in time.</p>
+      <p>Second, <strong>citation inequality is increasing</strong> in computer science, where the top 1% of papers now capture a significantly larger share of all citations. This is consistent with LLMs amplifying the visibility of already-famous work.</p>
+      <p>Third, biology is a <strong>notable exception</strong>, showing the opposite trend on several metrics. This may reflect differences in LLM adoption across fields, or field-specific citation culture.</p>
+      <p>These patterns warrant deeper investigation with larger samples, causal identification strategies, and direct measurement of LLM usage in literature review workflows.</p>
+
+      <h3 style="font-size: 0.9rem; color: var(--global-text-color-light); margin-top: 2rem;">Methodology</h3>
+      <p style="font-size: 0.9rem; color: var(--global-text-color-light);">Data collected from OpenAlex API. 200 most-cited articles sampled per field per year (2018&ndash;2025) across computer science, medicine, physics, and biology. Reference age distributions computed from 50 top-cited papers per field per year (2019&ndash;2025), sampling up to 30 references each. Citation counts by year from OpenAlex's counts_by_year field.</p>
+
+      <p style="margin-top: 2rem;"><a href="/teaching/">&larr; Back to Blog</a></p>
+
+    </article>
+  </div>
+</div>
+
+<footer class="fixed-bottom">
+  <div class="container mt-0">
+    &copy; 2026 Dr. Ali Raza. Senior Scientist, Honda Research Institute Europe.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js" integrity="sha256-fgLAgv7fyCGopR/gBNq2iW3ZKIdqIcyshnUULC4vex8=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
+<script src="/assets/js/no_defer.js?d633890033921b33e0ceb13d22340a9c"></script>
+<script defer src="/assets/js/common.js?acdb9690d7641b2f8d40529018c71a01"></script>
+<script type="text/javascript">
+(function() {
+  var fg2 = 'var(--global-text-color-light)';
+  var grid = 'var(--global-divider-color)';
+  var baseline = 'var(--global-gold)';
+  var surface = 'var(--global-card-bg-color)';
+
+  function drawLineChart(containerId, config) {
+    var title = config.title, subtitle = config.subtitle, series = config.series, years = config.years, yFormat = config.yFormat;
+    var container = document.getElementById(containerId);
+    if (!container) return;
+    var W = 720, H = 280;
+    var margin = { top: 8, right: 70, bottom: 32, left: 48 };
+    var pw = W - margin.left - margin.right;
+    var ph = H - margin.top - margin.bottom;
+    var allVals = [];
+    series.forEach(function(s) { s.data.forEach(function(v) { if (v !== null) allVals.push(v); }); });
+    var yMin = Math.min.apply(null, allVals);
+    var yMax = Math.max.apply(null, allVals);
+    var yPad = (yMax - yMin) * 0.12 || 1;
+    yMin = Math.max(0, yMin - yPad); yMax = yMax + yPad;
+    function niceStep(range, maxTicks) {
+      var rough = range / maxTicks;
+      var pow10 = Math.pow(10, Math.floor(Math.log(rough) / Math.LN10));
+      var frac = rough / pow10;
+      var nice = frac <= 1.5 ? 1 : frac <= 3 ? 2 : frac <= 7 ? 5 : 10;
+      return nice * pow10;
+    }
+    var step = niceStep(yMax - yMin, 5);
+    var yStart = Math.floor(yMin / step) * step;
+    var yEnd = Math.ceil(yMax / step) * step;
+    function xPos(i) { return margin.left + (i / (years.length - 1)) * pw; }
+    function yPos(v) { return margin.top + (1 - (v - yStart) / (yEnd - yStart)) * ph; }
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">';
+    for (var v = yStart; v <= yEnd + step * 0.01; v += step) {
+      var y = yPos(v);
+      svg += '<line x1="' + margin.left + '" y1="' + y + '" x2="' + (W - margin.right) + '" y2="' + y + '" stroke="' + grid + '" stroke-width="1"/>';
+      var label = yFormat ? yFormat(v) : v.toFixed(v % 1 ? 1 : 0);
+      svg += '<text x="' + (margin.left - 8) + '" y="' + (y + 3.5) + '" text-anchor="end" fill="' + fg2 + '" font-size="10" font-family="var(--font-body)">' + label + '</text>';
+    }
+    years.forEach(function(yr, i) {
+      svg += '<text x="' + xPos(i) + '" y="' + (H - 4) + '" text-anchor="middle" fill="' + fg2 + '" font-size="10" font-family="var(--font-body)">' + yr + '</text>';
+    });
+    var divIdx = years.indexOf(2023);
+    if (divIdx > 0) {
+      var dx = (xPos(divIdx) + xPos(divIdx - 1)) / 2;
+      svg += '<line x1="' + dx + '" y1="' + margin.top + '" x2="' + dx + '" y2="' + (margin.top + ph) + '" stroke="' + fg2 + '" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>';
+      svg += '<text x="' + dx + '" y="' + (margin.top - 1) + '" text-anchor="middle" fill="' + fg2 + '" font-size="9" font-family="var(--font-body)" font-style="italic">LLM era</text>';
+    }
+    series.forEach(function(s) {
+      var pts = [];
+      s.data.forEach(function(v, i) { if (v !== null) pts.push({ x: xPos(i), y: yPos(v), v: v }); });
+      if (pts.length < 2) return;
+      var d = pts.map(function(p, i) { return (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+      svg += '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+      var last = pts[pts.length - 1];
+      svg += '<circle cx="' + last.x + '" cy="' + last.y + '" r="4" fill="' + s.color + '" stroke="' + surface + '" stroke-width="2"/>';
+      var lbl = yFormat ? yFormat(last.v) : last.v.toFixed(1);
+      svg += '<text x="' + (last.x + 10) + '" y="' + (last.y + 4) + '" fill="' + fg2 + '" font-size="10" font-family="var(--font-body)" font-weight="500">' + s.label + ' ' + lbl + '</text>';
+      var first = pts[0];
+      svg += '<circle cx="' + first.x + '" cy="' + first.y + '" r="3" fill="' + s.color + '" stroke="' + surface + '" stroke-width="2"/>';
+    });
+    svg += '</svg>';
+    var html = '';
+    if (title) html += '<div class="chart-title">' + title + '</div>';
+    if (subtitle) html += '<div class="chart-subtitle">' + subtitle + '</div>';
+    html += '<div class="legend">';
+    series.forEach(function(s) { html += '<span class="legend-item"><span class="legend-swatch" style="background:' + s.color + '"></span>' + s.label + '</span>'; });
+    html += '</div>';
+    html += svg;
+    container.innerHTML = html;
+  }
+
+  drawLineChart('ref-age-chart', {
+    title: 'Mean Reference Age by Citing Year',
+    subtitle: 'Average age (in years) of papers cited by articles published in each year',
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    yFormat: function(v) { return v.toFixed(0) + 'yr'; },
+    series: [
+      { label: 'Physics', color: 'var(--phys-color)', data: [14.2, 8.7, 13.5, 14.4, 16.6, 16.2, 18.5] },
+      { label: 'Biology', color: 'var(--bio-color)', data: [12.3, 12.7, 13.2, 17.2, 13.8, 10.1, 11.7] },
+      { label: 'Comp Sci', color: 'var(--cs-color)', data: [9.6, 11.3, 11.5, 10.5, 11.0, 11.6, 11.9] },
+      { label: 'Medicine', color: 'var(--med-color)', data: [7.5, 7.4, 8.5, 10.0, 10.9, 11.3, 12.3] }
+    ]
+  });
+  drawLineChart('gini-chart', {
+    title: 'Citation Inequality (Gini Coefficient)',
+    subtitle: 'Higher = more concentrated. 0 = perfectly equal, 1 = one paper gets all.',
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    yFormat: function(v) { return v.toFixed(2); },
+    series: [
+      { label: 'Physics', color: 'var(--phys-color)', data: [0.4862, 0.4977, 0.4150, 0.4598, 0.4236, 0.3991, 0.3471, 0.3356] },
+      { label: 'Medicine', color: 'var(--med-color)', data: [0.4027, 0.3584, 0.4140, 0.4906, 0.3369, 0.3891, 0.5422, 0.3907] },
+      { label: 'Comp Sci', color: 'var(--cs-color)', data: [0.3722, 0.4497, 0.3654, 0.3776, 0.3095, 0.3712, 0.3819, 0.4680] },
+      { label: 'Biology', color: 'var(--bio-color)', data: [0.2736, 0.2581, 0.2569, 0.1961, 0.2557, 0.2966, 0.2620, 0.2381] }
+    ]
+  });
+  drawLineChart('recent-cite-chart', {
+    title: 'Share of References to Recent Work (<=2 Years Old)',
+    subtitle: 'Percentage of cited papers published within 2 years of the citing paper',
+    years: [2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    yFormat: function(v) { return v.toFixed(0) + '%'; },
+    series: [
+      { label: 'Physics', color: 'var(--phys-color)', data: [8.1, 39.6, 22.3, 19.7, 8.1, 5.6, 6.8] },
+      { label: 'Medicine', color: 'var(--med-color)', data: [18.5, 33.1, 27.4, 14.2, 15.5, 10.6, 8.9] },
+      { label: 'Biology', color: 'var(--bio-color)', data: [6.1, 11.5, 3.9, 5.0, 7.2, 14.6, 17.2] },
+      { label: 'Comp Sci', color: 'var(--cs-color)', data: [8.9, 10.1, 8.4, 6.4, 6.4, 6.5, 4.1] }
+    ]
+  });
+  drawLineChart('top10-chart', {
+    title: 'Citation Share Captured by Top 10% of Papers',
+    subtitle: 'Percentage of total citations in each cohort going to the most-cited 10%',
+    years: [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    yFormat: function(v) { return v.toFixed(0) + '%'; },
+    series: [
+      { label: 'Medicine', color: 'var(--med-color)', data: [36.8, 31.4, 35.8, 47.8, 29.8, 37.1, 51.7, 36.6] },
+      { label: 'Physics', color: 'var(--phys-color)', data: [44.6, 43.3, 35.8, 42.3, 41.5, 37.1, 32.6, 33.9] },
+      { label: 'Comp Sci', color: 'var(--cs-color)', data: [32.3, 41.2, 32.5, 32.7, 28.2, 34.4, 34.8, 44.7] },
+      { label: 'Biology', color: 'var(--bio-color)', data: [26.2, 25.8, 25.2, 19.8, 22.9, 30.2, 25.4, 23.9] }
+    ]
+  });
+})();
+</script>
+<script type="text/javascript">function progressBarSetup(){"max"in document.createElement("progress")?(initializeProgressElement(),$(document).on("scroll",function(){progressBar.attr({value:getCurrentScrollPosition()})}),$(window).on("resize",initializeProgressElement)):(resizeProgressBar(),$(document).on("scroll",resizeProgressBar),$(window).on("resize",resizeProgressBar))}function getCurrentScrollPosition(){return $(window).scrollTop()}function initializeProgressElement(){let e=$("#navbar").outerHeight(!0);$("body").css({"padding-top":e}),$("progress-container").css({"padding-top":e}),progressBar.css({top:e}),progressBar.attr({max:getDistanceToScroll(),value:getCurrentScrollPosition()})}function getDistanceToScroll(){return $(document).height()-$(window).height()}function resizeProgressBar(){progressBar.css({width:getWidthPercentage()+"%"})}function getWidthPercentage(){return getCurrentScrollPosition()/getDistanceToScroll()*100}const progressBar=$("#progress");window.onload=function(){setTimeout(progressBarSetup,50)};</script>
+</body>
+</html>
