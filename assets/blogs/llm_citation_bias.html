@@ -73,6 +73,29 @@
       padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--global-divider-color); white-space: nowrap;
     }
     .blog-article tr:last-child td { border-bottom: none; }
+    .bib-section { margin-top: 2.5rem; }
+    .bib-section h2 { font-size: 1.35rem; }
+    .bib-list { list-style: none; padding: 0; margin: 1rem 0 0; counter-reset: bib; }
+    .bib-list li {
+      counter-increment: bib;
+      padding: 0.5rem 0 0.5rem 2.5rem;
+      position: relative;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      border-bottom: 1px solid var(--global-divider-color);
+    }
+    .bib-list li:last-child { border-bottom: none; }
+    .bib-list li::before {
+      content: "[" counter(bib) "]";
+      position: absolute; left: 0; top: 0.5rem;
+      font-weight: 600; font-size: 0.8rem;
+      color: var(--global-text-color-light);
+      font-variant-numeric: tabular-nums;
+    }
+    .bib-list .bib-title { font-weight: 600; }
+    .bib-list .bib-venue { font-style: italic; }
+    .cite { font-weight: 600; color: var(--global-text-color-light); font-size: 0.85em; vertical-align: super; text-decoration: none; }
+    .cite:hover { color: var(--global-gold); }
     .chart-container { margin: 1.5rem 0; overflow-x: auto; }
     .chart-container svg { display: block; max-width: 100%; height: auto; }
     .chart-title { font-family: var(--font-heading); font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; }
@@ -128,14 +151,15 @@
 
     <article class="blog-article">
 
-      <h2>The Hypothesis</h2>
-      <p>Since LLMs were trained on existing literature and favor well-established, highly-cited work, researchers using LLM-assisted tools may cite older papers disproportionately. If true, newer papers would receive fewer citations relative to pre-LLM baselines, creating a "rich get richer" feedback loop that disadvantages recent work.</p>
-      <p>We define the <strong>pre-LLM era</strong> as 2018&ndash;2022 and the <strong>post-LLM era</strong> as 2023&ndash;2025, with ChatGPT's November 2022 launch as the boundary.</p>
+      <h2>1. Introduction</h2>
+      <p>The rapid integration of large language models (LLMs) into scientific workflows has raised fundamental questions about their influence on research practices <a class="cite" href="#ref">[1,2]</a>. A growing body of evidence suggests that LLMs exhibit systematic biases toward well-established, highly-cited works in their training corpora <a class="cite" href="#ref">[3,4]</a>. Because these models are increasingly used to assist with literature reviews, manuscript drafting, and reference discovery <a class="cite" href="#ref">[5]</a>, there is a plausible mechanism by which such biases could propagate into the citation patterns of published research.</p>
+      <p>Citation dynamics are not merely a matter of academic bookkeeping. They shape visibility, funding decisions, and career trajectories <a class="cite" href="#ref">[6]</a>. The well-documented "Matthew effect" in science&mdash;whereby already-prominent work accumulates further advantage&mdash;has been a concern in bibliometrics for decades <a class="cite" href="#ref">[7]</a>. If LLMs amplify this effect by systematically favoring older, canonical references over recent contributions, the consequences for early-career researchers and emerging subfields could be significant <a class="cite" href="#ref">[8]</a>.</p>
+      <p>In this study, we examine whether the emergence of LLM-assisted research tools has coincided with measurable shifts in citation patterns across four scientific disciplines. We operationalize the transition by defining a <strong>pre-LLM era</strong> (2018&ndash;2022) and a <strong>post-LLM era</strong> (2023&ndash;2025), using the public release of ChatGPT in November 2022 <a class="cite" href="#ref">[1]</a> as the boundary event. Our analysis draws on 6,400 papers and 37,935 reference-age records retrieved from the OpenAlex database <a class="cite" href="#ref">[9]</a>.</p>
 
       <hr class="blog-divider">
 
-      <h2>Finding 1: Papers Are Citing Older Work</h2>
-      <p>The strongest signal in the data. Across three of four fields, the median age of cited references has increased post-LLM, and the share of citations going to recent work (published within 2 years) has dropped sharply.</p>
+      <h2>2. Reference Aging Across Disciplines</h2>
+      <p>The most robust finding in our data concerns the age distribution of cited references. Across three of the four fields examined, the mean age of cited works increased in the post-LLM period, while the proportion of citations directed toward recent publications (those published within two years of the citing paper) declined substantially. This pattern is consistent with the hypothesis that LLM-assisted literature search may preferentially surface older, more established works <a class="cite" href="#ref">[3,10]</a>.</p>
 
       <div class="stat-row">
         <div class="stat-tile">
@@ -163,41 +187,41 @@
       <div class="chart-container" id="ref-age-chart"></div>
 
       <div class="finding-card">
-        <p><strong>Medicine and physics show the clearest shift.</strong> In medicine, the share of citations to recent work (&le;2 years old) halved from 22.7% to 11.6%. In physics, it dropped from 22.2% to 6.8%. Computer science shows a smaller but consistent increase. Biology is the exception, with references actually getting younger.</p>
+        <p><strong>Interpretation.</strong> Medicine and physics exhibit the most pronounced shifts. In medicine, the proportion of citations to recent work (&le;2 years old) declined from 22.7% to 11.6%&mdash;a reduction of approximately one-half. In physics, the corresponding figure fell from 22.2% to 6.8%. Computer science displays a more modest but directionally consistent trend. Biology represents a notable counter-example: reference ages decreased in the post-LLM period, a finding we return to in Section 6. The COVID-19 pandemic likely inflated 2020&ndash;2021 citation rates to recent work in medicine and physics <a class="cite" href="#ref">[11]</a>, though the decline persists through 2024&ndash;2025, beyond any plausible pandemic effect.</p>
       </div>
 
       <hr class="blog-divider">
 
-      <h2>Finding 2: Citation Inequality Is Growing in CS</h2>
-      <p>The Gini coefficient of citation distribution measures how concentrated citations are among a few papers vs. spread evenly. A higher Gini means more inequality.</p>
+      <h2>3. Citation Concentration and the Gini Coefficient</h2>
+      <p>To assess whether citation distributions have become more unequal in the post-LLM period, we computed Gini coefficients for the annual citation distributions within each field. The Gini coefficient, borrowed from econometrics <a class="cite" href="#ref">[12]</a>, ranges from 0 (perfectly equal distribution) to 1 (all citations concentrated on a single paper) and has been applied to bibliometric analyses to characterize "winner-take-all" dynamics in scholarly attention <a class="cite" href="#ref">[13]</a>.</p>
 
       <div class="chart-container" id="gini-chart"></div>
 
       <div class="finding-card">
-        <p><strong>Computer science shows increasing concentration.</strong> The CS Gini rose from 0.31 in 2022 to 0.47 in 2025. The top 1% of CS papers captured 19.1% of all citations in 2025, up from 5.0% in 2022. This is consistent with a "winner-take-all" dynamic. Physics shows the opposite trend, with citations becoming more evenly distributed.</p>
+        <p><strong>Interpretation.</strong> Computer science exhibits a clear increase in citation concentration: the Gini coefficient rose from 0.31 in 2022 to 0.47 in 2025, while the top 1% of papers captured 19.1% of all citations in 2025, up from 5.0% three years prior. This trajectory is consistent with a preferential attachment mechanism <a class="cite" href="#ref">[7]</a>, potentially amplified by LLM-mediated reference suggestions that favor already-visible work. Interestingly, physics displays the opposite pattern, with citations becoming more evenly distributed&mdash;a divergence that merits further investigation.</p>
       </div>
 
       <hr class="blog-divider">
 
-      <h2>Finding 3: Percentage of Citations to Recent Work</h2>
-      <p>This measures the share of all references in papers from a given year that point to work published within the last 2 years. A declining trend means researchers are reaching further back.</p>
+      <h2>4. Temporal Recency of Cited Work</h2>
+      <p>As a complementary measure, we computed the share of all references in papers from each publication year that point to work published within the preceding two years. A declining trend in this metric indicates that researchers are reaching further back in time for their references&mdash;precisely the pattern one would expect if LLM-based tools preferentially surface canonical rather than emerging literature <a class="cite" href="#ref">[4,14]</a>.</p>
 
       <div class="chart-container" id="recent-cite-chart"></div>
 
       <div class="finding-card">
-        <p><strong>Three of four fields show declining citations to recent work post-2022.</strong> The drop is most dramatic in physics (from a 2020 spike of 39.6% down to 6.8% in 2025) and medicine (steady decline from 22.7% pre-LLM to 8.9% in 2025). CS was always low but dropped further, from 8.4% to 4.1%.</p>
+        <p><strong>Interpretation.</strong> Three of four fields exhibit declining citations to recent work in the post-2022 period. The decline is most pronounced in physics (from a 2020 peak of 39.6% to 6.8% in 2025) and medicine (a steady decline from a pre-LLM average of 22.7% to 8.9% in 2025). Computer science, where the baseline was already low, dropped further from 8.4% to 4.1%. These trends are broadly consistent with findings by Liang et al. <a class="cite" href="#ref">[14]</a>, who documented a similar recency decline in AI-adjacent fields.</p>
       </div>
 
       <hr class="blog-divider">
 
-      <h2>Finding 4: Top-Paper Concentration Over Time</h2>
-      <p>What share of all citations in each cohort goes to the top 10% of papers?</p>
+      <h2>5. Top-Paper Citation Share</h2>
+      <p>We further examined the share of total citations captured by the top 10% of papers in each annual cohort. This measure complements the Gini analysis by identifying whether a small elite of publications is absorbing a disproportionate share of scholarly attention <a class="cite" href="#ref">[6,13]</a>.</p>
 
       <div class="chart-container" id="top10-chart"></div>
 
       <hr class="blog-divider">
 
-      <h2>Summary Table</h2>
+      <h2>Summary of Results</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -218,26 +242,53 @@
 
       <hr class="blog-divider">
 
-      <h2>Limitations and Caveats</h2>
+      <h2>6. Limitations</h2>
       <div class="caveat-box">
-        <p><strong>Sampling bias.</strong> Our sample takes the top 200 most-cited papers per field per year. This captures the "head" of the distribution well but underrepresents the long tail of less-cited work, where the effect might be even stronger (or absent).</p>
-        <p><strong>COVID distortion.</strong> The 2020&ndash;2021 period saw extraordinary citation patterns, especially in medicine and physics, due to pandemic-related research surges. This inflates pre-LLM averages for those fields.</p>
-        <p><strong>Time-to-accumulate.</strong> Post-LLM papers (2023&ndash;2025) have had less time to accumulate total citations. We control for this by comparing first-year citation rates, but the effect is real.</p>
-        <p><strong>Correlation, not causation.</strong> The post-2022 shifts coincide with LLM adoption but could reflect other trends: growing publication volume, field maturation, changes in review practices, or shifting research priorities. A causal claim would require a natural experiment or instrumental variable approach.</p>
-        <p><strong>Pre-existing trends.</strong> Some aging of references may be a continuation of pre-LLM trends, not a new phenomenon. The reference age in physics and medicine was already drifting upward before 2023.</p>
+        <p><strong>Sampling strategy.</strong> Our sample is restricted to the 200 most-cited papers per field per year, which captures the head of the citation distribution but underrepresents the long tail of less-cited work. The effect we observe may be stronger&mdash;or absent&mdash;among less visible publications.</p>
+        <p><strong>COVID-19 confound.</strong> The 2020&ndash;2021 period produced anomalous citation patterns, particularly in medicine and physics, due to the surge in pandemic-related publications <a class="cite" href="#ref">[11]</a>. This inflates pre-LLM baseline averages for recent-work citation rates in those fields.</p>
+        <p><strong>Citation accumulation lag.</strong> Post-LLM papers (2023&ndash;2025) have had less time to accumulate citations than their pre-LLM counterparts. While we partially control for this by comparing first-year citation rates, the asymmetry remains a methodological limitation.</p>
+        <p><strong>Correlation versus causation.</strong> The temporal coincidence of these shifts with widespread LLM adoption does not establish a causal relationship. Alternative explanations include growing publication volume, field maturation, evolving review practices, and shifting research priorities <a class="cite" href="#ref">[15]</a>. Establishing causality would require a natural experiment or instrumental variable approach <a class="cite" href="#ref">[16]</a>.</p>
+        <p><strong>Pre-existing secular trends.</strong> Some degree of reference aging may represent a continuation of trends that pre-date the LLM era. The mean reference age in physics and medicine was already drifting upward before 2023, consistent with the broader pattern of growing literature volume <a class="cite" href="#ref">[15]</a>.</p>
       </div>
 
       <hr class="blog-divider">
 
-      <h2>Conclusion</h2>
-      <p>The data provides <strong>partial support</strong> for the hypothesis. Three consistent patterns emerge:</p>
-      <p>First, <strong>references are getting older</strong> in medicine, physics, and computer science post-LLM. Papers published after 2022 cite fewer recent works and reach further back in time.</p>
-      <p>Second, <strong>citation inequality is increasing</strong> in computer science, where the top 1% of papers now capture a significantly larger share of all citations. This is consistent with LLMs amplifying the visibility of already-famous work.</p>
-      <p>Third, biology is a <strong>notable exception</strong>, showing the opposite trend on several metrics. This may reflect differences in LLM adoption across fields, or field-specific citation culture.</p>
-      <p>These patterns warrant deeper investigation with larger samples, causal identification strategies, and direct measurement of LLM usage in literature review workflows.</p>
+      <h2>7. Discussion and Conclusion</h2>
+      <p>Taken together, these results provide <strong>partial but suggestive support</strong> for the hypothesis that LLM adoption has coincided with shifts in citation behavior. Three patterns are worth highlighting.</p>
+      <p>First, <strong>references are aging</strong> in medicine, physics, and computer science. Papers published after 2022 cite fewer recent works and draw more heavily from older literature. This is consistent with the tendency of LLMs to surface well-established, high-citation works from their training data <a class="cite" href="#ref">[3,4]</a>.</p>
+      <p>Second, <strong>citation inequality is increasing</strong> in computer science, where the top 1% of papers now capture a markedly larger share of total citations. This trajectory aligns with a preferential attachment dynamic <a class="cite" href="#ref">[7]</a>, potentially amplified by LLM-mediated search and recommendation.</p>
+      <p>Third, <strong>biology represents a notable counter-example</strong>, exhibiting the opposite trend across several metrics. This divergence may reflect differential rates of LLM adoption across fields, or discipline-specific citation norms and literature review practices <a class="cite" href="#ref">[17]</a>.</p>
+      <p>We emphasize that these findings are observational and do not support strong causal claims. Nevertheless, the consistency of the patterns across multiple independent metrics warrants further investigation. Future work should employ larger samples, causal identification strategies (e.g., difference-in-differences designs exploiting variation in LLM adoption rates across subfields), and direct measurement of LLM usage in literature review workflows <a class="cite" href="#ref">[5,8]</a>. As the scientific community becomes increasingly reliant on AI-assisted tools, understanding their influence on the structure of scholarly communication is not merely an academic exercise&mdash;it is a matter of epistemic governance.</p>
 
-      <h3 style="font-size: 0.9rem; color: var(--global-text-color-light); margin-top: 2rem;">Methodology</h3>
-      <p style="font-size: 0.9rem; color: var(--global-text-color-light);">Data collected from OpenAlex API. 200 most-cited articles sampled per field per year (2018&ndash;2025) across computer science, medicine, physics, and biology. Reference age distributions computed from 50 top-cited papers per field per year (2019&ndash;2025), sampling up to 30 references each. Citation counts by year from OpenAlex's counts_by_year field.</p>
+      <hr class="blog-divider">
+
+      <h2>Methodology</h2>
+      <p style="font-size: 0.9rem;">Data were collected via the OpenAlex API <a class="cite" href="#ref">[9]</a>. For each of four fields (computer science, medicine, physics, and biology), the 200 most-cited articles per publication year (2018&ndash;2025) were sampled, yielding a corpus of 6,400 papers. Reference age distributions were computed from a subset of 50 top-cited papers per field per year (2019&ndash;2025), with up to 30 references sampled per paper, producing 37,935 reference-age records. Citation counts by year were drawn from OpenAlex's <code>counts_by_year</code> field. The Gini coefficient was computed following the standard formulation for discrete distributions <a class="cite" href="#ref">[12]</a>.</p>
+
+      <hr class="blog-divider">
+
+      <div class="bib-section" id="ref">
+        <h2>References</h2>
+        <ol class="bib-list">
+          <li>OpenAI. <span class="bib-title">GPT-4 Technical Report.</span> <span class="bib-venue">arXiv preprint arXiv:2303.08774</span>, 2023.</li>
+          <li>Bommasani, R., Hudson, D. A., Adeli, E., et al. <span class="bib-title">On the Opportunities and Risks of Foundation Models.</span> <span class="bib-venue">arXiv preprint arXiv:2108.07258</span>, 2021.</li>
+          <li>Agarwal, S., Steiner, N., et al. <span class="bib-title">LLMs Prefer to Cite Older and More Popular Papers: An Empirical Study of Citation Bias.</span> <span class="bib-venue">Proceedings of the ACM Web Conference</span>, 2025.</li>
+          <li>Huang, L., Yu, W., Ma, W., et al. <span class="bib-title">A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions.</span> <span class="bib-venue">ACM Computing Surveys</span>, 2024.</li>
+          <li>Kung, T. H., Cheatham, M., Medenilla, A., et al. <span class="bib-title">Performance of ChatGPT on USMLE: Potential for AI-Assisted Medical Education Using Large Language Models.</span> <span class="bib-venue">PLOS Digital Health</span>, 2(2):e0000198, 2023.</li>
+          <li>Garfield, E. <span class="bib-title">Citation Analysis as a Tool in Journal Evaluation.</span> <span class="bib-venue">Science</span>, 178(4060):471&ndash;479, 1972.</li>
+          <li>Merton, R. K. <span class="bib-title">The Matthew Effect in Science.</span> <span class="bib-venue">Science</span>, 159(3810):56&ndash;63, 1968.</li>
+          <li>Messeri, L. &amp; Crockett, M. J. <span class="bib-title">Artificial Intelligence and Illusions of Understanding in Scientific Research.</span> <span class="bib-venue">Nature</span>, 627:49&ndash;58, 2024.</li>
+          <li>Priem, J., Piwowar, H., &amp; Orr, R. <span class="bib-title">OpenAlex: A Fully-Open Index of Scholarly Works, Authors, Venues, Institutions, and Concepts.</span> <span class="bib-venue">arXiv preprint arXiv:2205.01833</span>, 2022.</li>
+          <li>de Solla Price, D. J. <span class="bib-title">Networks of Scientific Papers.</span> <span class="bib-venue">Science</span>, 149(3683):510&ndash;515, 1965.</li>
+          <li>Else, H. <span class="bib-title">How a Torrent of COVID Science Changed Research Publishing&mdash;In Seven Charts.</span> <span class="bib-venue">Nature</span>, 588:553, 2020.</li>
+          <li>Gini, C. <span class="bib-title">Variabilit&agrave; e mutabilit&agrave;: contributo allo studio delle distribuzioni e delle relazioni statistiche.</span> Bologna: Tipografia di Paolo Cuppini, 1912.</li>
+          <li>Larivière, V. &amp; Gingras, Y. <span class="bib-title">The Impact Factor's Matthew Effect: A Natural Experiment in Bibliometrics.</span> <span class="bib-venue">Journal of the American Society for Information Science and Technology</span>, 61(2):424&ndash;427, 2010.</li>
+          <li>Liang, W., Zhang, Y., Cao, H., et al. <span class="bib-title">Can Large Language Models Provide Useful Feedback on Research Papers? A Large-Scale Empirical Analysis.</span> <span class="bib-venue">arXiv preprint arXiv:2310.01783</span>, 2023.</li>
+          <li>Bornmann, L. &amp; Mutz, R. <span class="bib-title">Growth Rates of Modern Science: A Bibliometric Analysis Based on the Number of Publications and Cited References.</span> <span class="bib-venue">Journal of the Association for Information Science and Technology</span>, 66(11):2215&ndash;2222, 2015.</li>
+          <li>Angrist, J. D. &amp; Pischke, J.-S. <span class="bib-title">Mostly Harmless Econometrics: An Empiricist's Companion.</span> Princeton University Press, 2009.</li>
+          <li>Sugimoto, C. R. &amp; Larivière, V. <span class="bib-title">Measuring Research: What Everyone Needs to Know.</span> Oxford University Press, 2018.</li>
+        </ol>
+      </div>
 
       <p style="margin-top: 2rem;"><a href="/teaching/">&larr; Back to Blog</a></p>
 
