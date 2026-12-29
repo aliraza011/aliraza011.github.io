@@ -234,6 +234,7 @@ adb shell pm disable-user com.vivo.browser</div>
 
       <div class="disclaimer-section">
         <p><strong>Methodology:</strong> This analysis was performed using <strong>Claude Code</strong> (Anthropic's AI coding agent) to run standard Android Debug Bridge (ADB) commands over USB. Commands used include <code>dumpsys package</code>, <code>dumpsys location</code>, <code>dumpsys activity</code>, <code>logcat</code>, <code>pm list packages</code>, and <code>getprop</code>. No device was rooted. No network traffic was intercepted. All findings come from the phone's own system reports.</p>
+        <p style="margin-top:0.5rem"><strong>AI disclosure:</strong> This analysis was conducted with the assistance of Claude Code, an AI agent that ran the ADB commands and interpreted the results. AI can make mistakes &mdash; some of the key findings, including the Advertising ID access attempt and the ScreenActionRecorder logs, were independently verified by running the commands manually. Readers are encouraged to reproduce these commands on their own devices.</p>
         <p style="margin-top:0.5rem"><strong>Disclaimer:</strong> Having a permission granted does not prove an app actively uses it at all times. The log evidence shows specific instances of data collection, but the full scope of what is transmitted to external servers would require network traffic analysis, which was not performed. This post is shared for awareness, not as an accusation of illegality.</p>
       </div>
 
