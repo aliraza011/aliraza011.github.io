@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8f6f2"/>
+      <stop offset="100%" stop-color="#ede9e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="225" fill="url(#bg)" rx="4"/>
+  <!-- Scale/balance icon -->
+  <line x1="200" y1="45" x2="200" y2="95" stroke="#b08d57" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="200" cy="42" r="5" fill="#b08d57"/>
+  <!-- Left pan (tilted down) -->
+  <line x1="200" y1="70" x2="140" y2="85" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M120,85 Q130,110 140,110 Q150,110 160,85" fill="none" stroke="#4A7FD4" stroke-width="2"/>
+  <line x1="120" y1="85" x2="140" y2="85" stroke="#4A7FD4" stroke-width="1.5"/>
+  <line x1="140" y1="85" x2="160" y2="85" stroke="#4A7FD4" stroke-width="1.5"/>
+  <!-- Right pan (tilted up) -->
+  <line x1="200" y1="70" x2="260" y2="55" stroke="#b08d57" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M240,55 Q250,80 260,80 Q270,80 280,55" fill="none" stroke="#E8734A" stroke-width="2"/>
+  <line x1="240" y1="55" x2="260" y2="55" stroke="#E8734A" stroke-width="1.5"/>
+  <line x1="260" y1="55" x2="280" y2="55" stroke="#E8734A" stroke-width="1.5"/>
+  <!-- Name tags on left pan -->
+  <rect x="126" y="90" width="28" height="12" rx="2" fill="#4A7FD4" opacity="0.7"/>
+  <rect x="126" y="104" width="28" height="12" rx="2" fill="#4A7FD4" opacity="0.5"/>
+  <!-- Name tags on right pan -->
+  <rect x="246" y="60" width="28" height="12" rx="2" fill="#E8734A" opacity="0.7"/>
+  <rect x="246" y="74" width="28" height="12" rx="2" fill="#E8734A" opacity="0.5"/>
+  <!-- Colored dots representing ethnic groups -->
+  <circle cx="120" cy="140" r="6" fill="#4A7FD4"/>
+  <circle cx="155" cy="140" r="6" fill="#E8734A"/>
+  <circle cx="190" cy="140" r="6" fill="#2EAA6E"/>
+  <circle cx="225" cy="140" r="6" fill="#9B6ED0"/>
+  <circle cx="260" cy="140" r="6" fill="#E0A832"/>
+  <!-- Bar chart hint -->
+  <rect x="110" y="165" width="20" height="35" rx="2" fill="#4A7FD4" opacity="0.6"/>
+  <rect x="145" y="172" width="20" height="28" rx="2" fill="#E8734A" opacity="0.6"/>
+  <rect x="180" y="168" width="20" height="32" rx="2" fill="#2EAA6E" opacity="0.6"/>
+  <rect x="215" y="175" width="20" height="25" rx="2" fill="#9B6ED0" opacity="0.6"/>
+  <rect x="250" y="170" width="20" height="30" rx="2" fill="#E0A832" opacity="0.6"/>
+  <!-- Baseline -->
+  <line x1="105" y1="200" x2="275" y2="200" stroke="#b08d57" stroke-width="1" opacity="0.5"/>
+</svg>
