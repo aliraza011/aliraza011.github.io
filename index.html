@@ -347,55 +347,62 @@
       <!-- ====== COLLABORATORS MAP ====== -->
       <section class="section-block">
         <h2 class="section-heading">Research Collaborations</h2>
-        <p class="section-note">Click markers on the map to see collaborating institutions.</p>
-        <div id="collab-map" class="collab-map" style="min-height:320px;"></div>
+        <p class="section-note">Click markers on the map to see collaborating institutions and co-authors. Lines show active research connections.</p>
+        <div id="collab-map" class="collab-map" style="min-height:400px;border-radius:8px;border:1px solid var(--global-divider-color);"></div>
       </section>
 
       <script>
       !function(){
-        function t(){
+        var HOME=[50.1055,8.7633];
+        function init(){
           try{
             if(!document.getElementById("collab-map"))return;
             if("undefined"==typeof L)return void console.warn("Leaflet is not available.");
-            var t=L.map("collab-map",{scrollWheelZoom:!1}).setView([35,40],2);
-            L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(t);
-            var e=[];
-            n.forEach(function(n){
-              if(n.lat&&n.lon){
-                var i="<strong>"+(n.name||"")+"</strong>";
-                n.affiliation&&(i+="<br/>"+n.affiliation);
-                n.city&&(i+="<br/>"+n.city);
-                n.url&&(i+='<br/><a href="'+n.url+'" target="_blank" rel="noopener">Website</a>');
-                L.marker([n.lat,n.lon]).addTo(t).bindPopup(i);
-                e.push([n.lat,n.lon]);
-              }
+            var map=L.map("collab-map",{scrollWheelZoom:!1,zoomControl:!0}).setView([30,20],2);
+            L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>'}).addTo(map);
+            var gold="#b08d57",bounds=[];
+            var homeIcon=L.divIcon({className:"",html:'<div style="width:14px;height:14px;background:'+gold+';border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.3)"></div>',iconSize:[14,14],iconAnchor:[7,7]});
+            var collabIcon=L.divIcon({className:"",html:'<div style="width:10px;height:10px;background:#4A7FD4;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.25)"></div>',iconSize:[10,10],iconAnchor:[5,5]});
+            L.marker(HOME,{icon:homeIcon,zIndexOffset:1000}).addTo(map).bindPopup("<strong>Honda Research Institute Europe</strong><br/>Ali Raza (you are here)<br/>N. Matyunin, M. Olhofer<br/>Offenbach, Germany");
+            bounds.push(HOME);
+            nodes.forEach(function(n){
+              if(!n.lat||!n.lon)return;
+              var popup="<strong>"+n.name+"</strong>";
+              if(n.people) popup+="<br/><em>"+n.people+"</em>";
+              if(n.city) popup+="<br/>"+n.city;
+              L.marker([n.lat,n.lon],{icon:collabIcon}).addTo(map).bindPopup(popup);
+              L.polyline([HOME,[n.lat,n.lon]],{color:gold,weight:1.5,opacity:0.45,dashArray:"4 6"}).addTo(map);
+              bounds.push([n.lat,n.lon]);
             });
-            if(e.length>1) t.fitBounds(e,{padding:[40,40]});
-            else if(1===e.length) t.setView(e[0],8);
-          }catch(t){console.error("Collaborators map init error:",t)}
+            if(bounds.length>1) map.fitBounds(bounds,{padding:[40,40],maxZoom:5});
+          }catch(e){console.error("Collaborators map error:",e)}
         }
-        function e(){
+        function load(){
           if("undefined"==typeof L){
-            var e=document.createElement("script");
-            e.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
-            e.onload=function(){t()};
-            e.onerror=function(t){console.error("Failed to load Leaflet:",t)};
-            document.head.appendChild(e);
-          } else t();
+            var s=document.createElement("script");
+            s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+            s.onload=function(){init()};
+            s.onerror=function(e){console.error("Failed to load Leaflet:",e)};
+            document.head.appendChild(s);
+          } else init();
         }
-        var n=[];
-        try{
-          n=[
-            {name:"Honda Research Institute Europe",affiliation:"HRI-EU",city:"Offenbach, Germany",lat:50.1055,lon:8.7633,url:"https://www.2-2-2.honda-ri.de/"},
-            {name:"University of Kent",affiliation:"ICSS, University of Kent",city:"Canterbury, UK",lat:51.2787,lon:1.0784,url:"https://www.kent.ac.uk/"},
-            {name:"ENSAIT, University of Lille",affiliation:"ENSAIT-Lille",city:"Lille, France",lat:50.6292,lon:3.0573,url:"https://en.wikipedia.org/wiki/Lille"},
-            {name:"Dong-A University",affiliation:"IAD, Đông Á University",city:"Busan, Vietnam",lat:35.1689,lon:129.0726,url:"https://donga.edu.vn/"},
-            {name:"Hongik University",affiliation:"Hongik University",city:"Seoul, South Korea",lat:37.5503,lon:126.9258,url:"https://www.hongik.ac.kr/"},
-            {name:"MUST Mirpur",affiliation:"Mirpur University of Science and Technology",city:"AK, Pakistan",lat:33.15056,lon:73.7451,url:"https://must.edu.pk"},
-            {name:"IIT Kharagpur",affiliation:"Indian Institute of Technology Kharagpur",city:"Kharagpur, India",lat:22.3185,lon:87.306,url:"https://www.iitkgp.ac.in"}
-          ];
-        }catch(t){n=[];}
-        "loading"===document.readyState?document.addEventListener("DOMContentLoaded",e):e();
+        var nodes=[];
+        try{ nodes=[
+          {name:"University of Kent",people:"Shujun Li, Haiyue Yuan",city:"Canterbury, UK",lat:51.2787,lon:1.0784},
+          {name:"Universit\u00e9 de Lille / ENSAIT",people:"Kim Phuc Tran, Ludovic Koehl, Xianyi Zeng",city:"Lille, France",lat:50.6292,lon:3.0573},
+          {name:"Gachon University",people:"Seong Oun Hwang, KyungHyun Han",city:"Seongnam, South Korea",lat:37.4507,lon:127.1270},
+          {name:"Bielefeld University",people:"Barbara Hammer, Christian Intern\u00f2",city:"Bielefeld, Germany",lat:52.0369,lon:8.5321},
+          {name:"TU Darmstadt (UKP Lab)",people:"Andrea Moleri",city:"Darmstadt, Germany",lat:49.8778,lon:8.6542},
+          {name:"Leiden University (LIACS)",people:"Elena Raponi, Thomas B\u00e4ck",city:"Leiden, Netherlands",lat:52.1583,lon:4.4869},
+          {name:"Mirpur University of Science & Technology",people:"Aamir Saghir",city:"Mirpur AJK, Pakistan",lat:33.1506,lon:73.7451},
+          {name:"IIT Kharagpur",people:"Jibesh Patra",city:"Kharagpur, India",lat:22.3149,lon:87.3105},
+          {name:"Vietnam National University",people:"Nguyen Duc Tho",city:"Hanoi, Vietnam",lat:21.0376,lon:105.7788},
+          {name:"Manchester Metropolitan University",people:"Safiullah Khan",city:"Manchester, UK",lat:53.4708,lon:-2.2426},
+          {name:"Cold Spring Harbor Laboratory",people:"David Klindt",city:"New York, USA",lat:40.8606,lon:-73.4676},
+          {name:"ISAT (Universit\u00e9 de Bourgogne)",people:"Quoc-Thong Nguyen",city:"Nevers, France",lat:46.9897,lon:3.1590},
+          {name:"Dong-A University",people:"Visiting Researcher",city:"Da Nang, Vietnam",lat:16.0544,lon:108.2022}
+        ]; }catch(e){nodes=[];}
+        "loading"===document.readyState?document.addEventListener("DOMContentLoaded",load):load();
       }();
       </script>
 
